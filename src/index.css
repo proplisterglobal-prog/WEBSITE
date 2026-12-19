@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-deep: #102d59;
+  --color-navy-dark: #0b2042;
+  --color-navy-elevated: #173b70;
+  --color-champagne: #d6b875;
+  --color-champagne-light: #e3cb96;
+  --color-champagne-muted: #9a7d3a;
+  --color-light-grey: #f3f5f8;
+  --color-slate-ink: #3c4b62;
+  --color-hairline: #dfe5ee;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-navy-deep);
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+}
+
+.hero-scrim {
+  background-color: rgba(16, 45, 89, 0.66);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(16, 45, 89, 0.72) 0%,
+    rgba(16, 45, 89, 0.56) 45%,
+    rgba(11, 32, 66, 0.86) 100%
+  );
+}
+
+.cta-scrim {
+  background-color: rgba(16, 45, 89, 0.78);
+  background-image: linear-gradient(
+    to right,
+    rgba(11, 32, 66, 0.90) 0%,
+    rgba(16, 45, 89, 0.76) 55%,
+    rgba(16, 45, 89, 0.64) 100%
+  );
+}
+
+@keyframes subtleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: subtleReveal 0.7s ease-out both;
+}
+
+.animate-hero-in-delay-1 {
+  animation: subtleReveal 0.7s ease-out 0.12s both;
+}
+
+.animate-hero-in-delay-2 {
+  animation: subtleReveal 0.7s ease-out 0.24s both;
+}
+
+.animate-panel-fade {
+  animation: subtleReveal 0.3s ease-out both;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-in,
+  .animate-hero-in-delay-1,
+  .animate-hero-in-delay-2,
+  .animate-panel-fade {
+    animation: none;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
